@@ -6,7 +6,7 @@ import { stops as STOPS } from "@/lib/site";
 import { useSelection } from "./Selection";
 
 /* Opacity ramp of the sky on phones: fade particles behind text-heavy stops. */
-const FADE_ON = [1, 1, 0, 1, 1, 1, 0, 0];
+const FADE_ON = [1, 1, 1, 0, 1, 1, 0, 0];
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const $$ = <T extends Element = HTMLElement>(s: string, c: ParentNode = document) =>

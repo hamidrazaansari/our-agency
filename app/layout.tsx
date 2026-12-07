@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.brand,
-    title: `${site.brand} | See your new website before you pay.`,
+    title: `${site.brand} | Make your brand the obvious choice.`,
     description: "We design your new homepage first. Free, no strings. Then a fixed quote.",
   },
   twitter: { card: "summary_large_image" },

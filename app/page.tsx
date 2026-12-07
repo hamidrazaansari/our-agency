@@ -1,4 +1,4 @@
-import { Fragment, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { ContactForm } from "@/components/ContactForm";
 import { Faq } from "@/components/Faq";
 import { Flag } from "@/components/Flag";
@@ -7,7 +7,7 @@ import { SelectionProvider } from "@/components/Selection";
 import { ServiceRows } from "@/components/ServiceRows";
 import { SiteEffects } from "@/components/SiteEffects";
 import { SkyCanvas } from "@/components/SkyCanvas";
-import { growthGroups, site, steps, stops, websiteServices, work } from "@/lib/site";
+import { aboutTags, capabilities, heroStats, principles, services, site, steps, stops, work } from "@/lib/site";
 
 /** Reveal delay helper: style={d(150)} sets --d:150ms */
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
@@ -37,14 +37,15 @@ export default function Home() {
           {site.brand}
         </a>
         <nav className="nav-links" aria-label="Main">
+          <a href="#services">Services</a>
           <a href="#work">Work</a>
-          <a href="#web">Services</a>
-          <a href="#how">How we work</a>
+          <a href="#about">About</a>
+          <a href="#how">Process</a>
           <a href="#faq">FAQ</a>
         </nav>
         <div className="nav-r">
           <a className="btn sm mag" href="#talk" data-intent="project">
-            Free preview <span className="ar">&rarr;</span>
+            Start a project <span className="ar">&rarr;</span>
           </a>
         </div>
       </header>
@@ -55,33 +56,33 @@ export default function Home() {
           <div className="col">
             <span className="eyebrow rv">
               <Icon id="spk" className="ey-s" />
-              <b>Web &amp; marketing studio</b>
+              <b>Brand &amp; growth studio</b>
               <span className="ey-d">{site.since}</span>
             </span>
             <h1 className="h1 split">
-              See your
+              Make your brand
               <br />
-              new website
+              the <em>obvious</em>
               <br />
-              <em>before</em> you pay.
+              choice.
             </h1>
             <p className="lead rv" style={d(300)}>
-              We design your new homepage first. Free, no strings. Like it? You get a fixed quote, we build the
-              rest and bring the buyers.
+              Strategy, design, websites and marketing from one team. We shape how people see you, then put you in
+              front of the ones ready to buy.
             </p>
             <div className="ctas rv" style={d(420)}>
               <a className="btn mag" href="#talk" data-intent="project">
-                Get a free preview <span className="ar">&rarr;</span>
+                Start a project <span className="ar">&rarr;</span>
               </a>
-              <a className="ghost mag" href="#work">
-                See our work
+              <a className="ghost mag" href="#services">
+                See what we do
               </a>
             </div>
-            <ul className="trust rv" style={d(540)} aria-label="How we work">
-              {["Free homepage preview", "Fixed quote before any work", "You own everything we build"].map((t) => (
-                <li key={t}>
-                  <Icon id="chk" />
-                  {t}
+            <ul className="stats rv" style={d(540)} aria-label="Why work with us">
+              {heroStats.map((s) => (
+                <li key={s.big} className="glass">
+                  <b>{s.big}</b>
+                  <span>{s.small}</span>
                 </li>
               ))}
             </ul>
@@ -91,20 +92,48 @@ export default function Home() {
           </span>
         </section>
 
-        {/* 01 WEBSITES */}
-        <section className="stop has-orb solo" data-stop="Websites" id="web">
+        {/* 01 CAPABILITIES */}
+        <section className="stop orb-m" data-stop="Capabilities" id="do">
           <div className="col">
-            <Lab num="01">Websites</Lab>
+            <Lab num="01">Capabilities</Lab>
             <h2 className="h2 split">
-              Look like the leader in your <em>field.</em>
+              One team. One <em>direction.</em>
             </h2>
             <p className="lead rv">
-              People decide in seconds whether you look like the right choice. We design and build sites that
-              make that decision easy: clear, sharp and fast on every phone.
+              Most brands juggle a designer, a developer, an ad agency and a freelancer. We put all of it under one
+              roof, working to one plan.
+            </p>
+          </div>
+          <ul className="steps" style={{ listStyle: "none", padding: 0, marginBottom: 0 }}>
+            {capabilities.map((c, i) => (
+              <li key={c.n} className="step glass rv" style={i ? d(i * 90) : undefined}>
+                <span className="n" aria-hidden="true">
+                  {c.n}
+                </span>
+                <small>{c.tag}</small>
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* 02 SERVICES */}
+        <section className="stop has-orb solo" data-stop="Services" id="services">
+          <div className="col">
+            <Lab num="02">Services</Lab>
+            <h2 className="h2 split">
+              Every lever, working <em>together.</em>
+            </h2>
+            <p className="lead rv">
+              Pick one service or run them as a single plan. Tap any that fit and we&apos;ll add them to your brief.
             </p>
             <div className="rv" style={d(150)}>
-              <ServiceRows rows={websiteServices} />
+              <ServiceRows rows={services} />
             </div>
+            <a className="more rv" href="#talk" data-intent="project">
+              Not sure where to start? Talk it through with us <span className="ar">&rarr;</span>
+            </a>
           </div>
         </section>
 
@@ -112,7 +141,7 @@ export default function Home() {
         <section className="stop work" data-stop="Work" id="work">
           <div className="work-h">
             <div className="col">
-              <Lab num="02">Work</Lab>
+              <Lab num="03">Work</Lab>
               <h2 className="h2 split">
                 Recent <em>launches.</em>
               </h2>
@@ -155,39 +184,41 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 03 AFTER LAUNCH */}
-        <section className="stop has-orb solo" data-stop="After launch" id="grow">
+        {/* 04 ABOUT */}
+        <section className="stop has-orb solo" data-stop="About" id="about">
           <div className="col">
-            <Lab num="03">After launch</Lab>
+            <Lab num="04">About</Lab>
             <h2 className="h2 split">
-              Then we bring the <em>buyers.</em>
+              Built to make your brand <em>matter.</em>
             </h2>
-            <p className="lead rv">
-              A website nobody visits is a brochure. We put you in front of the people who buy, where they already
-              look.
-            </p>
-            <div className="groups rv" style={d(150)}>
-              {growthGroups.map((g) => (
-                <Fragment key={g.name}>
-                  <span className="grp">{g.name}</span>
-                  <ServiceRows rows={g.rows} />
-                </Fragment>
+            <p className="lead rv">{site.studioIntro}</p>
+            <ol className="princ rv" style={d(150)}>
+              {principles.map((p) => (
+                <li key={p.n}>
+                  <i aria-hidden="true">{p.n}</i>
+                  <b>{p.title}</b>
+                  <p>{p.text}</p>
+                </li>
               ))}
-              <p className="also">Also on request: mobile apps, UGC content, consulting.</p>
+            </ol>
+            <div className="tags rv" style={d(240)}>
+              {aboutTags.map((t) => (
+                <span key={t}>{t}</span>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* 04 HOW WE WORK */}
-        <section className="stop orb-m" data-stop="How we work" id="how">
+        {/* 05 PROCESS */}
+        <section className="stop orb-m" data-stop="Process" id="how">
           <div className="col">
-            <Lab num="04">How we work</Lab>
+            <Lab num="05">Process</Lab>
             <h2 className="h2 split">
-              You see it <em>first.</em>
+              Three steps. No <em>guesswork.</em>
             </h2>
-            <p className="lead rv">Four steps. You decide after you have seen the work, not before.</p>
+            <p className="lead rv">You see the work before you pay for it, and you always know what happens next.</p>
           </div>
-          <ol className="steps" style={{ listStyle: "none", padding: 0, marginBottom: 0 }}>
+          <ol className="steps three" style={{ listStyle: "none", padding: 0, marginBottom: 0 }}>
             {steps.map((s, i) => (
               <li key={s.n} className="step glass rv" style={i ? d(i * 90) : undefined}>
                 <span className="n" aria-hidden="true">
@@ -201,62 +232,17 @@ export default function Home() {
           </ol>
         </section>
 
-        {/* 05 STUDIO */}
-        <section className="stop has-orb solo who" data-stop="Studio" id="who">
-          <div className="col">
-            <Lab num="05">Studio</Lab>
-            <h2 className="h2 split">
-              The team behind the <em>work.</em>
-            </h2>
-            <p className="lead rv">{site.studioIntro}</p>
-            <aside className="glass founder rv" style={d(150)} aria-label="Studio details">
-              <div className="f-top">
-                {site.founder.photo ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- small avatar, styled by img.f-av
-                  <img className="f-av" src={site.founder.photo} alt={site.founder.name} width={64} height={64} />
-                ) : (
-                  <span className="f-av" aria-hidden="true">
-                    {site.founder.initials}
-                  </span>
-                )}
-                <div>
-                  <b>{site.founder.name}</b>
-                  <small>{site.founder.role}</small>
-                </div>
-              </div>
-              <p className="f-q">&ldquo;{site.founder.quote}&rdquo;</p>
-              <dl className="f-rec">
-                <div>
-                  <dt>Company</dt>
-                  <dd>
-                    {site.legalName} &middot; {site.address}
-                  </dd>
-                </div>
-                <div>
-                  <dt>Phone</dt>
-                  <dd>
-                    <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Registry</dt>
-                  <dd>{site.registry}</dd>
-                </div>
-              </dl>
-            </aside>
-          </div>
-        </section>
-
         {/* 06 CONTACT */}
         <section className="stop" data-stop="Let's talk" id="talk">
           <div className="talk-g">
             <div className="col">
               <Lab num="06">Contact</Lab>
               <h2 className="h2 split">
-                So, what are we <em>building?</em>
+                Let&apos;s build something worth <em>noticing.</em>
               </h2>
               <p className="lead rv">
-                Tell us about your company. We come back with a plan, or a free preview of your new homepage.
+                Tell us what you&apos;re launching, fixing or chasing. We come back with a plan, or a free preview of
+                your new homepage.
               </p>
               <div className="reach rv" style={d(150)}>
                 <a href={`tel:${site.phone.tel}`}>
@@ -315,10 +301,13 @@ export default function Home() {
             <h4>Site</h4>
             <ul>
               <li>
-                <a href="#web">What we do</a>
+                <a href="#services">Services</a>
               </li>
               <li>
-                <a href="#how">How we work</a>
+                <a href="#about">About</a>
+              </li>
+              <li>
+                <a href="#how">Process</a>
               </li>
               <li>
                 <a href="#faq">FAQ</a>

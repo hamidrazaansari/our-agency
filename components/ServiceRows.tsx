@@ -21,7 +21,10 @@ export function ServiceRows({ rows }: { rows: ServiceRow[] }) {
                 if (toggleService(row.svc)) window.NightSky?.pulse?.(e.currentTarget);
               }}
             >
-              <b>{row.title}</b>
+              <b>
+                {row.n && <i className="sn">{row.n}</i>}
+                {row.title}
+              </b>
               <span>{row.desc}</span>
               <i className="add" aria-hidden="true" />
             </button>
