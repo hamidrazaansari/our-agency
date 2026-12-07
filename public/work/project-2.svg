@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+<rect width="960" height="600" fill="#0f1b2d"/>
+<rect x="48" y="30" width="26" height="26" rx="7" fill="#ffcc00"/>
+<text x="86" y="50" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="20" fill="#ffffff">Harbour</text>
+<rect x="560" y="38" width="60" height="10" rx="5" fill="#ffffff" opacity=".35"/><rect x="642" y="38" width="60" height="10" rx="5" fill="#ffffff" opacity=".35"/><rect x="724" y="38" width="60" height="10" rx="5" fill="#ffffff" opacity=".35"/><rect x="806" y="38" width="60" height="10" rx="5" fill="#ffffff" opacity=".35"/>
+<text x="48" y="190" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="40" fill="#ffffff">Pass first time.</text>
+<text x="48" y="252" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="40" fill="#ffffff">Learn with us.</text>
+<rect x="48" y="290" width="380" height="12" rx="6" fill="#ffffff" opacity=".3"/>
+<rect x="48" y="314" width="300" height="12" rx="6" fill="#ffffff" opacity=".3"/>
+<rect x="48" y="356" width="170" height="50" rx="25" fill="#ffcc00"/>
+<rect x="232" y="356" width="150" height="50" rx="25" fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width="2"/>
+<rect x="520" y="110" width="392" height="300" rx="22" fill="#1d2f4a"/>
+<circle cx="716" cy="240" r="78" fill="#ffcc00" opacity=".85"/>
+<rect x="560" y="350" width="200" height="12" rx="6" fill="#ffffff" opacity=".25"/>
+<rect x="48" y="450" width="272" height="150" rx="18" fill="#1d2f4a"/><rect x="72" y="478" width="120" height="12" rx="6" fill="#ffffff" opacity=".4"/><rect x="72" y="502" width="200" height="10" rx="5" fill="#ffffff" opacity=".2"/><rect x="344" y="450" width="272" height="150" rx="18" fill="#1d2f4a"/><rect x="368" y="478" width="120" height="12" rx="6" fill="#ffffff" opacity=".4"/><rect x="368" y="502" width="200" height="10" rx="5" fill="#ffffff" opacity=".2"/><rect x="640" y="450" width="272" height="150" rx="18" fill="#1d2f4a"/><rect x="664" y="478" width="120" height="12" rx="6" fill="#ffffff" opacity=".4"/><rect x="664" y="502" width="200" height="10" rx="5" fill="#ffffff" opacity=".2"/>
+</svg>
