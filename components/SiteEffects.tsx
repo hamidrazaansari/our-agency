@@ -190,6 +190,10 @@ export function SiteEffects() {
     const hudI = d.getElementById("hud-i")!;
     const hudN = d.getElementById("hud-n")!;
     const dots = $$<HTMLAnchorElement>("#dots .dot");
+    const tabEls = $$<HTMLAnchorElement>("#tabbar .tab").map((el) => ({
+      el,
+      stops: (el.dataset.stops ?? "").split(",").map(Number),
+    }));
     const topbar = d.getElementById("topbar")!;
     const nav = d.getElementById("nav")!;
     let lastIdx = -1;
@@ -233,6 +237,12 @@ export function SiteEffects() {
           b.classList.toggle("on", i === act);
           if (i === act) b.setAttribute("aria-current", "true");
           else b.removeAttribute("aria-current");
+        });
+        tabEls.forEach(({ el, stops }) => {
+          const hit = stops.includes(act);
+          el.classList.toggle("on", hit);
+          if (hit) el.setAttribute("aria-current", "true");
+          else el.removeAttribute("aria-current");
         });
       }
       const pr = Math.round(clamp(y / Math.max(docH - vh, 1), 0, 1) * 1000) / 1000;

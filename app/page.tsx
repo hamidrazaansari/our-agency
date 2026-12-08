@@ -12,6 +12,14 @@ import { aboutTags, capabilities, heroStats, principles, services, site, steps, 
 /** Reveal delay helper: style={d(150)} sets --d:150ms */
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
+const tabs = [
+  { href: "#start", label: "Home", stops: "0,1", icon: "M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" },
+  { href: "#services", label: "Services", stops: "2", icon: "M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z" },
+  { href: "#talk", label: "Start", stops: "6", icon: "M12 5v14M5 12h14", cta: true },
+  { href: "#work", label: "Work", stops: "3,4,5", icon: "M3.5 7.5h17v12h-17zM8.5 7.5V5h7v2.5M3.5 12.5h17" },
+  { href: "#faq", label: "FAQ", stops: "7", icon: "M12 21a9 9 0 1 0-9-9c0 1.6.4 3 1.1 4.3L3 21l4.7-1.1A9 9 0 0 0 12 21zM9.6 9.6a2.4 2.4 0 1 1 3.4 2.2c-.6.3-1 .8-1 1.5v.4M12 16.5v.01" },
+];
+
 function Lab({ num, children }: { num: string; children: string }) {
   return (
     <span className="lab rv">
@@ -338,6 +346,24 @@ export default function Home() {
           ))}
         </nav>
       </div>
+
+      {/* Phone-only bottom tab bar. data-stops lists the section indexes (see `stops`) that light each tab. */}
+      <nav className="tabbar" id="tabbar" aria-label="Sections">
+        {tabs.map((t) => (
+          <a
+            key={t.href}
+            href={t.href}
+            className={t.cta ? "tab cta" : "tab"}
+            data-stops={t.stops}
+            {...(t.cta ? { "data-intent": "project" } : {})}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={t.icon} />
+            </svg>
+            <span>{t.label}</span>
+          </a>
+        ))}
+      </nav>
 
       <SiteEffects />
     </SelectionProvider>

@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 import "./globals.css";
 
 const favicon =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FF5B35' d='M12 1c.7 5.6 3.4 8.6 11 11-7.6 2.4-10.3 5.4-11 11-.7-5.6-3.4-8.6-11-11 7.6-2.4 10.3-5.4 11-11z'/%3E%3C/svg%3E";
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232557F5' d='M12 1c.7 5.6 3.4 8.6 11 11-7.6 2.4-10.3 5.4-11 11-.7-5.6-3.4-8.6-11-11 7.6-2.4 10.3-5.4 11-11z'/%3E%3C/svg%3E";
 
 export const metadata: Metadata = {
   title: site.title,
@@ -16,13 +16,15 @@ export const metadata: Metadata = {
     description: "We design your new homepage first. Free, no strings. Then a fixed quote.",
   },
   twitter: { card: "summary_large_image" },
+  appleWebApp: { title: site.brand, statusBarStyle: "default" },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f7f5fb",
+  themeColor: "#f4f7fc",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
