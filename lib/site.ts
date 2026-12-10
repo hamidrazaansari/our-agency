@@ -15,7 +15,7 @@ export const site = {
   description:
     "Brand strategy, websites, performance ads, SEO, social and creator content from one team. See your new homepage before you pay.",
 
-  phone: { display: "+1 555 010 0000", tel: "+15550100000" }, // PLACEHOLDER
+  phone: { display: "+91 63936 96613", tel: "+916393696613" },
   address: "Your Street 1, 00000 Your City", // PLACEHOLDER
   addressLong: "Your Street 1, 00000 Your City, Country", // PLACEHOLDER
   registry: "Reg. no. 0000000000 · VAT XX00000000", // PLACEHOLDER
