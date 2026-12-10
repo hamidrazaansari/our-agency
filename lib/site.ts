@@ -4,14 +4,14 @@
  * Everything marked PLACEHOLDER should be replaced with your own details.
  */
 
-export type FlagCode = "us" | "gb" | "fi" | "si" | "pk" | "de" | "none";
+export type FlagCode = "us" | "gb" | "fi" | "si" | "pk" | "de" | "in" | "none";
 
 export const site = {
-  brand: "NOVA", // PLACEHOLDER: your brand name (logo + giant footer wordmark)
-  legalName: "Nova Studio Ltd", // PLACEHOLDER
+  brand: "makemybiznes", // brand name (title, aria labels, copyright)
+  legalName: "makemybiznes", // PLACEHOLDER
   since: "since 2016", // PLACEHOLDER
   year: 2026, // footer copyright year
-  title: "NOVA | Brand & growth studio",
+  title: "makemybiznes | Brand & growth studio",
   description:
     "Brand strategy, websites, performance ads, SEO, social and creator content from one team. See your new homepage before you pay.",
 
@@ -97,7 +97,7 @@ export const principles = [
 
 export const aboutTags = ["Insight first", "Creative with a purpose", "Growth you can see"];
 
-/** PLACEHOLDER portfolio: swap in your own projects and 960x600 screenshots. */
+/** Portfolio: recent launches shown in the Work section. */
 export const work: {
   name: string;
   kind: string;
@@ -106,10 +106,10 @@ export const work: {
   image: string;
   flag: FlagCode;
 }[] = [
-  { name: "Northwind Bakery", kind: "Bakery & café", domain: "northwind-bakery.example", image: "/work/project-1.svg", flag: "us" },
-  { name: "Harbour Driving School", kind: "Driving school", domain: "harbour-driving.example", image: "/work/project-2.svg", flag: "gb" },
-  { name: "Lakeside Accounting", kind: "Accounting & property management", domain: "lakeside-accounting.example", image: "/work/project-3.svg", flag: "fi" },
-  { name: "Atelier Verde", kind: "Painting & interiors", domain: "atelier-verde.example", image: "/work/project-4.svg", flag: "si" },
+  { name: "Shadify", kind: "Digital wedding invitations", domain: "shadify.in", href: "https://shadify.in/", image: "/work/shadify.webp", flag: "in" },
+  { name: "Rooman Perfumes", kind: "Perfumes & attars store", domain: "rooman-perfumes.vercel.app", href: "https://rooman-perfumes.vercel.app/", image: "/work/rooman.webp", flag: "in" },
+  { name: "Sahi Machine Works", kind: "Juice & kitchen machines", domain: "sahi-machine.vercel.app", href: "https://sahi-machine.vercel.app/", image: "/work/sahi-machine.webp", flag: "in" },
+  { name: "Spice Palette", kind: "Premium spice blends store", domain: "spicepalette-phi.vercel.app", href: "https://spicepalette-phi.vercel.app/", image: "/work/spice-palette.webp", flag: "in" },
 ];
 
 export const steps = [

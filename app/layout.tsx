@@ -2,13 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const favicon =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232557F5' d='M12 1c.7 5.6 3.4 8.6 11 11-7.6 2.4-10.3 5.4-11 11-.7-5.6-3.4-8.6-11-11 7.6-2.4 10.3-5.4 11-11z'/%3E%3C/svg%3E";
-
 export const metadata: Metadata = {
   title: site.title,
   description: site.description,
-  icons: { icon: favicon },
+  icons: { icon: "/logo-mark.png", apple: "/logo-mark.png" },
   openGraph: {
     type: "website",
     siteName: site.brand,

@@ -41,8 +41,8 @@ export default function Home() {
 
       <header className="nav" id="nav">
         <a className="logo" href="#top" aria-label={`${site.brand} home`}>
-          <Icon id="spk" />
-          {site.brand}
+          {/* eslint-disable-next-line @next/next/no-img-element -- exact brand logo sizing via CSS */}
+          <img src="/logo.png" alt={site.brand} width={813} height={188} decoding="async" />
         </a>
         <nav className="nav-links" aria-label="Main">
           <a href="#services">Services</a>
@@ -62,11 +62,7 @@ export default function Home() {
         {/* 00 START */}
         <section className="stop hero" data-stop="Start" id="start">
           <div className="col">
-            <span className="eyebrow rv">
-              <Icon id="spk" className="ey-s" />
-              <b>Brand &amp; growth studio</b>
-              <span className="ey-d">{site.since}</span>
-            </span>
+            <span className="lab since rv">{site.since}</span>
             <h1 className="h1 split">
               Make your brand
               <br />
@@ -283,8 +279,8 @@ export default function Home() {
 
       <footer>
         <div className="mark rv" aria-hidden="true">
-          {site.brand}
-          <Icon id="spk" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- footer brand wordmark */}
+          <img src="/logo.png" alt="" width={813} height={188} loading="lazy" decoding="async" />
         </div>
         <div className="foot">
           <div>

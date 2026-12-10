@@ -2,24 +2,47 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { serviceOptions } from "@/lib/site";
-import { Icon } from "./icons";
 import { useSelection } from "./Selection";
 
-/**
- * Contact form, UI only. Submitting shows the thank-you state without sending anything.
- * To wire it up later, post `new FormData(form)` to your endpoint inside onSubmit.
- */
+/** Contact form: posts to /api/contact (saved in MongoDB), then shows the thank-you state. */
 export function ContactForm() {
   const { services, setService, intent, setIntent } = useSelection();
   const [sentTo, setSentTo] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const btn = useRef<HTMLButtonElement>(null);
   const question = intent === "question";
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const name = String(new FormData(e.currentTarget).get("name") ?? "").trim().split(" ")[0];
-    setSentTo(name);
-    if (btn.current) window.NightSky?.pulse?.(btn.current);
+    if (sending) return;
+    const fd = new FormData(e.currentTarget);
+    const get = (k: string) => String(fd.get(k) ?? "").trim();
+    setSending(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          intent: get("intent"),
+          services: question ? [] : fd.getAll("services[]").map(String),
+          name: get("name"),
+          email: get("email"),
+          company: get("company"),
+          message: get("message"),
+          website: get("website"),
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) throw new Error(data.error || "Could not send right now. Please try again.");
+      setSentTo(get("name").split(" ")[0]);
+      if (btn.current) window.NightSky?.pulse?.(btn.current);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not send right now. Please try again.");
+    } finally {
+      setSending(false);
+    }
   }
 
   // The reveal class lives on a wrapper with a fixed className: React rewrites this
@@ -103,18 +126,26 @@ export function ContactForm() {
             }
           />
         </label>
+        {/* honeypot for bots, hidden from people */}
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp" />
+        {error && (
+          <p className="ferr" role="alert">
+            {error}
+          </p>
+        )}
         <div className="fbtm">
           <small>
             No newsletter, no spam. Just a reply. <a href="#">Privacy</a>
           </small>
-          <button className="btn mag" type="submit" ref={btn}>
-            Send it over <span className="ar">&rarr;</span>
+          <button className="btn mag" type="submit" ref={btn} disabled={sending} aria-busy={sending}>
+            {sending ? "Sending…" : "Send it over"} <span className="ar">&rarr;</span>
           </button>
         </div>
       </form>
 
       <div className="ok" role="status" aria-live="polite">
-        <Icon id="spk" />
+        {/* eslint-disable-next-line @next/next/no-img-element -- brand mark */}
+        <img src="/logo-mark.png" alt="" width={225} height={225} aria-hidden="true" />
         <h3>{sentTo ? `Got it, ${sentTo}. Thank you.` : "Got it. Thank you."}</h3>
         <p>We&apos;ll read it properly and get back to you.</p>
       </div>

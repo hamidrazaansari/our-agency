@@ -67,6 +67,16 @@ export function Flag({ code }: { code: FlagCode }) {
           <rect y="10" width="24" height="5" fill="#FFCE00" />
         </svg>
       );
+    case "in":
+      return (
+        <svg className="flag" viewBox="0 0 24 16" aria-hidden="true">
+          <rect width="24" height="16" fill="#fff" />
+          <rect width="24" height="5.33" fill="#FF9933" />
+          <rect y="10.67" width="24" height="5.33" fill="#138808" />
+          <circle cx="12" cy="8" r="1.9" fill="none" stroke="#000080" strokeWidth=".5" />
+          <circle cx="12" cy="8" r=".4" fill="#000080" />
+        </svg>
+      );
     default:
       return null;
   }
