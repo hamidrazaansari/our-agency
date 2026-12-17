@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6eeff"/>
+      <stop offset=".55" stop-color="#f4f7fe"/>
+      <stop offset="1" stop-color="#e9f0ff"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#2557f5" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#2557f5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#7aa2ff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#7aa2ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b6bff"/>
+      <stop offset="1" stop-color="#1a44d6"/>
+    </linearGradient>
+    <linearGradient id="heroImg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cfdcff"/>
+      <stop offset="1" stop-color="#8fb0ff"/>
+    </linearGradient>
+    <linearGradient id="postImg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd9c7"/>
+      <stop offset="1" stop-color="#ff9e8a"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2557f5" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#2557f5" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#2557f5" fill-opacity=".12"/>
+    </pattern>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#1a3a8f" flood-opacity=".16"/>
+    </filter>
+    <filter id="shs" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1a3a8f" flood-opacity=".14"/>
+    </filter>
+    <clipPath id="clip"><rect width="1600" height="720" rx="36"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#clip)">
+    <rect width="1600" height="720" fill="url(#bg)"/>
+    <rect width="1600" height="720" fill="url(#dots)"/>
+    <circle cx="800" cy="380" r="420" fill="url(#glowA)"/>
+    <circle cx="1380" cy="120" r="260" fill="url(#glowB)"/>
+    <circle cx="180" cy="640" r="240" fill="url(#glowB)"/>
+
+    <!-- connecting paths -->
+    <g fill="none" stroke="#2557f5" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 9" stroke-linecap="round">
+      <path d="M372 300 C 410 300, 400 250, 440 250"/>
+      <path d="M1160 200 C 1200 200, 1190 170, 1230 170"/>
+      <path d="M1160 470 C 1210 470, 1200 500, 1240 500"/>
+      <path d="M470 600 C 470 640, 520 650, 560 640"/>
+    </g>
+
+    <!-- ===== browser window (Website) ===== -->
+    <g filter="url(#sh)">
+      <rect x="440" y="80" width="720" height="540" rx="22" fill="#ffffff"/>
+    </g>
+    <rect x="440" y="80" width="720" height="54" rx="22" fill="#f1f5fd"/>
+    <rect x="440" y="112" width="720" height="22" fill="#f1f5fd"/>
+    <circle cx="474" cy="107" r="7" fill="#ff8a7a"/>
+    <circle cx="498" cy="107" r="7" fill="#ffc75a"/>
+    <circle cx="522" cy="107" r="7" fill="#5fd38d"/>
+    <rect x="600" y="95" width="400" height="24" rx="12" fill="#ffffff"/>
+    <path d="M618 103 v-2 a5 5 0 0 1 10 0 v2" fill="none" stroke="#8a97ad" stroke-width="2"/>
+    <rect x="615" y="103" width="16" height="11" rx="2" fill="#8a97ad"/>
+    <text x="642" y="112" font-size="13" fill="#4a5a70">yourbrand.com</text>
+
+    <!-- site nav -->
+    <rect x="476" y="160" width="34" height="34" rx="10" fill="url(#blue)"/>
+    <rect x="520" y="171" width="90" height="12" rx="6" fill="#0d1b2a"/>
+    <rect x="850" y="172" width="56" height="10" rx="5" fill="#c9d3e3"/>
+    <rect x="922" y="172" width="56" height="10" rx="5" fill="#c9d3e3"/>
+    <rect x="994" y="172" width="56" height="10" rx="5" fill="#c9d3e3"/>
+    <rect x="1066" y="163" width="66" height="28" rx="14" fill="url(#blue)"/>
+
+    <!-- site hero -->
+    <rect x="476" y="230" width="300" height="26" rx="8" fill="#0d1b2a"/>
+    <rect x="476" y="266" width="250" height="26" rx="8" fill="#0d1b2a"/>
+    <rect x="476" y="302" width="160" height="26" rx="8" fill="#2557f5"/>
+    <rect x="476" y="346" width="280" height="10" rx="5" fill="#c9d3e3"/>
+    <rect x="476" y="364" width="240" height="10" rx="5" fill="#c9d3e3"/>
+    <rect x="476" y="396" width="140" height="42" rx="21" fill="url(#blue)"/>
+    <text x="498" y="423" font-size="15" font-weight="700" fill="#ffffff">Get a quote</text>
+    <rect x="628" y="396" width="110" height="42" rx="21" fill="none" stroke="#c9d3e3" stroke-width="2"/>
+
+    <rect x="810" y="222" width="322" height="222" rx="18" fill="url(#heroImg)"/>
+    <circle cx="1060" cy="282" r="30" fill="#ffffff" fill-opacity=".7"/>
+    <path d="M810 404 L 900 330 L 960 380 L 1020 320 L 1132 410 L 1132 426 a18 18 0 0 1 -18 18 L 828 444 a18 18 0 0 1 -18 -18 Z" fill="#2557f5" fill-opacity=".55"/>
+
+    <!-- feature cards -->
+    <g>
+      <rect x="476" y="470" width="200" height="118" rx="16" fill="#f4f7fe"/>
+      <rect x="496" y="490" width="30" height="30" rx="9" fill="#dfe8ff"/>
+      <path d="M503 505 l6 6 l11 -12" fill="none" stroke="#2557f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="496" y="534" width="120" height="10" rx="5" fill="#0d1b2a" fill-opacity=".8"/>
+      <rect x="496" y="554" width="150" height="8" rx="4" fill="#c9d3e3"/>
+      <rect x="496" y="568" width="110" height="8" rx="4" fill="#c9d3e3"/>
+
+      <rect x="700" y="470" width="200" height="118" rx="16" fill="#f4f7fe"/>
+      <rect x="720" y="490" width="30" height="30" rx="9" fill="#dfe8ff"/>
+      <path d="M727 512 l7 -8 l6 5 l8 -10" fill="none" stroke="#2557f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="720" y="534" width="110" height="10" rx="5" fill="#0d1b2a" fill-opacity=".8"/>
+      <rect x="720" y="554" width="150" height="8" rx="4" fill="#c9d3e3"/>
+      <rect x="720" y="568" width="120" height="8" rx="4" fill="#c9d3e3"/>
+
+      <rect x="924" y="470" width="208" height="118" rx="16" fill="#f4f7fe"/>
+      <rect x="944" y="490" width="30" height="30" rx="9" fill="#dfe8ff"/>
+      <circle cx="959" cy="505" r="7" fill="none" stroke="#2557f5" stroke-width="3"/>
+      <rect x="944" y="534" width="130" height="10" rx="5" fill="#0d1b2a" fill-opacity=".8"/>
+      <rect x="944" y="554" width="150" height="8" rx="4" fill="#c9d3e3"/>
+      <rect x="944" y="568" width="100" height="8" rx="4" fill="#c9d3e3"/>
+    </g>
+
+    <!-- ===== phone (Social / UGC) ===== -->
+    <g filter="url(#sh)">
+      <rect x="150" y="150" width="230" height="460" rx="38" fill="#0d1b2a"/>
+    </g>
+    <rect x="162" y="162" width="206" height="436" rx="28" fill="#ffffff"/>
+    <rect x="232" y="172" width="66" height="16" rx="8" fill="#0d1b2a"/>
+    <circle cx="190" cy="218" r="14" fill="url(#blue)"/>
+    <rect x="212" y="210" width="80" height="8" rx="4" fill="#0d1b2a"/>
+    <rect x="212" y="223" width="52" height="7" rx="3.5" fill="#c9d3e3"/>
+    <rect x="176" y="246" width="178" height="230" rx="16" fill="url(#postImg)"/>
+    <circle cx="265" cy="352" r="30" fill="#ffffff" fill-opacity=".85"/>
+    <path d="M256 337 L 282 352 L 256 367 Z" fill="#1a44d6"/>
+    <rect x="186" y="256" width="52" height="22" rx="11" fill="#ffffff" fill-opacity=".85"/>
+    <text x="197" y="272" font-size="12" font-weight="700" fill="#0d1b2a">Reel</text>
+    <path d="M190 502 c0 -8 12 -10 12 -2 c0 -8 12 -6 12 2 c0 8 -12 14 -12 14 s-12 -6 -12 -14 z" fill="#ff6b6b"/>
+    <path d="M230 494 h20 a5 5 0 0 1 5 5 v10 a5 5 0 0 1 -5 5 h-12 l-8 6 z" fill="none" stroke="#4a5a70" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M272 512 l20 -16 l-6 22 z" fill="none" stroke="#4a5a70" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="176" y="534" width="160" height="8" rx="4" fill="#0d1b2a" fill-opacity=".75"/>
+    <rect x="176" y="550" width="120" height="8" rx="4" fill="#c9d3e3"/>
+    <rect x="176" y="566" width="140" height="8" rx="4" fill="#c9d3e3"/>
+
+    <!-- ===== ads card (Performance) ===== -->
+    <g filter="url(#sh)">
+      <rect x="1230" y="70" width="300" height="230" rx="22" fill="#ffffff"/>
+    </g>
+    <rect x="1254" y="94" width="34" height="34" rx="10" fill="#dfe8ff"/>
+    <path d="M1262 118 l7 -8 l6 5 l8 -10" fill="none" stroke="#2557f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1300" y="108" font-size="13" fill="#4a5a70">Ad campaigns</text>
+    <text x="1300" y="128" font-size="17" font-weight="700" fill="#0d1b2a">Leads this month</text>
+    <path d="M1254 260 L1254 232 C1290 228 1300 214 1330 210 C1360 206 1370 188 1400 180 C1430 172 1450 156 1506 140 L1506 260 Z" fill="url(#area)"/>
+    <path d="M1254 232 C1290 228 1300 214 1330 210 C1360 206 1370 188 1400 180 C1430 172 1450 156 1506 140" fill="none" stroke="#2557f5" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="1506" cy="140" r="8" fill="#ffffff" stroke="#2557f5" stroke-width="4"/>
+    <rect x="1254" y="268" width="252" height="2" fill="#e3e9f4"/>
+    <rect x="1448" y="94" width="58" height="26" rx="13" fill="#e4f8ec"/>
+    <path d="M1477 114 v-12 M1471 108 l6 -6 l6 6" fill="none" stroke="#1f9d55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- ===== search card (SEO) ===== -->
+    <g filter="url(#sh)">
+      <rect x="1240" y="360" width="300" height="250" rx="22" fill="#ffffff"/>
+    </g>
+    <rect x="1262" y="382" width="256" height="40" rx="20" fill="#f1f5fd"/>
+    <circle cx="1286" cy="401" r="8" fill="none" stroke="#4a5a70" stroke-width="2.5"/>
+    <path d="M1292 407 l7 7" stroke="#4a5a70" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="1308" y="396" width="120" height="10" rx="5" fill="#c9d3e3"/>
+    <rect x="1262" y="440" width="256" height="78" rx="14" fill="#eef3ff" stroke="#2557f5" stroke-opacity=".35" stroke-width="2"/>
+    <rect x="1276" y="452" width="26" height="22" rx="7" fill="url(#blue)"/>
+    <text x="1283" y="468" font-size="13" font-weight="700" fill="#ffffff">1</text>
+    <text x="1312" y="468" font-size="12" fill="#1f9d55">yourbrand.com</text>
+    <rect x="1276" y="482" width="190" height="10" rx="5" fill="#1a44d6"/>
+    <rect x="1276" y="499" width="220" height="7" rx="3.5" fill="#c9d3e3"/>
+    <rect x="1262" y="534" width="256" height="2" fill="#eef1f6"/>
+    <rect x="1276" y="550" width="80" height="8" rx="4" fill="#d8dfeb"/>
+    <rect x="1276" y="566" width="170" height="9" rx="4.5" fill="#b9c5da"/>
+    <rect x="1276" y="582" width="200" height="7" rx="3.5" fill="#e3e9f4"/>
+
+    <!-- ===== brand card (Brand strategy) ===== -->
+    <g filter="url(#shs)">
+      <rect x="560" y="604" width="250" height="84" rx="18" fill="#ffffff"/>
+    </g>
+    <circle cx="602" cy="646" r="22" fill="url(#blue)"/>
+    <path d="M592 652 l10 -16 l10 16 z" fill="#ffffff"/>
+    <circle cx="652" cy="646" r="14" fill="#0d1b2a"/>
+    <circle cx="688" cy="646" r="14" fill="#2557f5"/>
+    <circle cx="724" cy="646" r="14" fill="#8fb0ff"/>
+    <circle cx="760" cy="646" r="14" fill="#ff9e8a"/>
+
+    <!-- floating chips -->
+    <g font-size="14" font-weight="700">
+      <g filter="url(#shs)"><rect x="70" y="80" width="112" height="40" rx="20" fill="#ffffff"/></g>
+      <circle cx="94" cy="100" r="6" fill="#ff8a7a"/>
+      <text x="108" y="105" fill="#0d1b2a">Social</text>
+
+      <g filter="url(#shs)"><rect x="1060" y="20" width="132" height="40" rx="20" fill="#ffffff"/></g>
+      <circle cx="1084" cy="40" r="6" fill="#2557f5"/>
+      <text x="1098" y="45" fill="#0d1b2a">Paid ads</text>
+
+      <g filter="url(#shs)"><rect x="1390" y="640" width="96" height="40" rx="20" fill="#ffffff"/></g>
+      <circle cx="1414" cy="660" r="6" fill="#1f9d55"/>
+      <text x="1428" y="665" fill="#0d1b2a">SEO</text>
+
+      <g filter="url(#shs)"><rect x="850" y="626" width="116" height="40" rx="20" fill="#ffffff"/></g>
+      <circle cx="874" cy="646" r="6" fill="#ffc75a"/>
+      <text x="888" y="651" fill="#0d1b2a">Website</text>
+
+      <g filter="url(#shs)"><rect x="220" y="634" width="104" height="40" rx="20" fill="#ffffff"/></g>
+      <circle cx="244" cy="654" r="6" fill="#8fb0ff"/>
+      <text x="258" y="659" fill="#0d1b2a">Brand</text>
+    </g>
+  </g>
+</svg>

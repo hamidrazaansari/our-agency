@@ -1,16 +1,13 @@
-import type { CSSProperties } from "react";
 import { ContactForm } from "@/components/ContactForm";
 import { Faq } from "@/components/Faq";
-import { Flag } from "@/components/Flag";
-import { Icon, SpriteDefs } from "@/components/icons";
+import { SpriteDefs } from "@/components/icons";
 import { SelectionProvider } from "@/components/Selection";
 import { ServiceRows } from "@/components/ServiceRows";
+import { d, Lab, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { SiteEffects } from "@/components/SiteEffects";
 import { SkyCanvas } from "@/components/SkyCanvas";
-import { aboutTags, capabilities, heroStats, principles, services, site, steps, stops, work } from "@/lib/site";
-
-/** Reveal delay helper: style={d(150)} sets --d:150ms */
-const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+import { WorkShowcase } from "@/components/WorkShowcase";
+import { aboutTags, capabilities, heroStats, principles, services, site, steps, stops } from "@/lib/site";
 
 const tabs = [
   { href: "#start", label: "Home", stops: "0,1", icon: "M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" },
@@ -19,15 +16,6 @@ const tabs = [
   { href: "#work", label: "Work", stops: "3,4,5", icon: "M3.5 7.5h17v12h-17zM8.5 7.5V5h7v2.5M3.5 12.5h17" },
   { href: "#faq", label: "FAQ", stops: "7", icon: "M12 21a9 9 0 1 0-9-9c0 1.6.4 3 1.1 4.3L3 21l4.7-1.1A9 9 0 0 0 12 21zM9.6 9.6a2.4 2.4 0 1 1 3.4 2.2c-.6.3-1 .8-1 1.5v.4M12 16.5v.01" },
 ];
-
-function Lab({ num, children }: { num: string; children: string }) {
-  return (
-    <span className="lab rv">
-      <i>{num}</i>
-      <span>{children}</span>
-    </span>
-  );
-}
 
 export default function Home() {
   return (
@@ -39,24 +27,7 @@ export default function Home() {
       <SkyCanvas />
       <div className="topbar" id="topbar" aria-hidden="true" />
 
-      <header className="nav" id="nav">
-        <a className="logo" href="#top" aria-label={`${site.brand} home`}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- exact brand logo sizing via CSS */}
-          <img src="/logo.png" alt={site.brand} width={813} height={188} decoding="async" />
-        </a>
-        <nav className="nav-links" aria-label="Main">
-          <a href="#services">Services</a>
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#how">Process</a>
-          <a href="#faq">FAQ</a>
-        </nav>
-        <div className="nav-r">
-          <a className="btn sm mag" href="#talk" data-intent="project">
-            Start a project <span className="ar">&rarr;</span>
-          </a>
-        </div>
-      </header>
+      <SiteHeader current="/" />
 
       <main id="top">
         {/* 00 START */}
@@ -135,9 +106,14 @@ export default function Home() {
             <div className="rv" style={d(150)}>
               <ServiceRows rows={services} />
             </div>
-            <a className="more rv" href="#talk" data-intent="project">
-              Not sure where to start? Talk it through with us <span className="ar">&rarr;</span>
-            </a>
+            <div className="mores rv">
+              <a className="more" href="/services">
+                What each service includes <span className="ar">&rarr;</span>
+              </a>
+              <a className="more" href="#talk" data-intent="project">
+                Not sure where to start? Talk it through with us <span className="ar">&rarr;</span>
+              </a>
+            </div>
           </div>
         </section>
 
@@ -152,40 +128,7 @@ export default function Home() {
             </div>
             <p className="lead rv">Different industries, different countries. All live, click through.</p>
           </div>
-          <div className="wgrid">
-            {work.map((w, i) => (
-              <a
-                key={w.name}
-                className="wcard rv"
-                style={i ? d(i * 90) : undefined}
-                href={w.href ?? "#work"}
-                {...(w.href ? { target: "_blank", rel: "noopener" } : {})}
-              >
-                <div className="wshot">
-                  <div className="wbar">
-                    <i />
-                    <i />
-                    <i />
-                    <span>{w.domain}</span>
-                  </div>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- static screenshots, exact sizing from CSS */}
-                  <img src={w.image} alt={`${w.name} website homepage`} width={960} height={600} loading="lazy" decoding="async" />
-                </div>
-                <div className="wcap">
-                  <div>
-                    <div className="wn">
-                      <Flag code={w.flag} />
-                      <b>{w.name}</b>
-                    </div>
-                    <small>{w.kind}</small>
-                  </div>
-                  <span className="wgo">
-                    <Icon id="out" />
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
+          <WorkShowcase />
         </section>
 
         {/* 04 ABOUT */}
@@ -210,6 +153,9 @@ export default function Home() {
                 <span key={t}>{t}</span>
               ))}
             </div>
+            <a className="more rv" href="/about">
+              More about makemybiznes <span className="ar">&rarr;</span>
+            </a>
           </div>
         </section>
 
@@ -274,59 +220,13 @@ export default function Home() {
             </div>
             <Faq />
           </div>
+          <a className="more rv faq-more" href="/faq">
+            See all questions <span className="ar">&rarr;</span>
+          </a>
         </section>
       </main>
 
-      <footer>
-        <div className="mark rv" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element -- footer brand wordmark */}
-          <img src="/logo.png" alt="" width={813} height={188} loading="lazy" decoding="async" />
-        </div>
-        <div className="foot">
-          <div>
-            <p>
-              <b>{site.footerLine.bold}</b> {site.footerLine.rest}
-            </p>
-          </div>
-          <div>
-            <h4>Contact</h4>
-            <ul>
-              <li>
-                <a href="#talk" data-intent="project">
-                  Start a project
-                </a>
-              </li>
-              <li>
-                <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h4>Site</h4>
-            <ul>
-              <li>
-                <a href="#services">Services</a>
-              </li>
-              <li>
-                <a href="#about">About</a>
-              </li>
-              <li>
-                <a href="#how">Process</a>
-              </li>
-              <li>
-                <a href="#faq">FAQ</a>
-              </li>
-              <li>
-                <a href="#">Privacy policy</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <p className="legal">
-          &copy; {site.year} {site.brand} &middot; {site.legalName}, {site.addressLong} &middot;{" "}
-          {site.registry} &middot; <a href="#">Privacy policy</a>
-        </p>
-      </footer>
+      <SiteFooter />
 
       <div className="hud" id="hud">
         <span aria-hidden="true" />

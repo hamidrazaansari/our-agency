@@ -3,8 +3,10 @@
 import { useState } from "react";
 import { faqs } from "@/lib/site";
 
-/** Accordion; the first question starts open. */
-export function Faq() {
+type QA = { q: string; a: string };
+
+/** Accordion; the first question starts open. Defaults to the home page `faqs`. */
+export function Faq({ items = faqs }: { items?: readonly QA[] }) {
   const [open, setOpen] = useState<ReadonlySet<number>>(() => new Set([0]));
 
   const toggle = (i: number) =>
@@ -17,7 +19,7 @@ export function Faq() {
 
   return (
     <div className="qa rv" style={{ "--d": "120ms" } as React.CSSProperties}>
-      {faqs.map((f, i) => {
+      {items.map((f, i) => {
         const isOpen = open.has(i);
         return (
           <div key={f.q} className={isOpen ? "qa-i open" : "qa-i"}>

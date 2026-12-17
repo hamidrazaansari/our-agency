@@ -12,7 +12,7 @@ npm run build && npm start
 
 ## Rebrand
 
-- **All text and details:** `lib/site.ts` (brand name, phone, address, founder, services, portfolio, steps, FAQ). Anything marked `PLACEHOLDER` needs your real info.
+- **All text and details:** `lib/site.ts` (brand name, phone, founder, services, portfolio, steps, FAQ). Anything marked `PLACEHOLDER` needs your real info.
 - **Portfolio screenshots:** put 960×600 images in `public/work/` and point `work[].image` at them. Add `href` to make a card link out.
 - **Founder photo:** set `site.founder.photo` (e.g. `/team/founder.webp`). If it's empty, initials are shown.
 - **Colours and fonts:** the `:root` variables at the top of `app/globals.css`.

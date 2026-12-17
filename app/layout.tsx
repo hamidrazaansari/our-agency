@@ -3,7 +3,9 @@ import { site } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: site.title,
+  metadataBase: new URL(site.url),
+  alternates: { canonical: "/" },
+  title: { default: site.title, template: `%s | ${site.brand}` },
   description: site.description,
   icons: { icon: "/logo-mark.png", apple: "/logo-mark.png" },
   openGraph: {

@@ -45,7 +45,7 @@ function splitWords(el: HTMLElement) {
  * Page-wide behaviour: reveals, smooth scroll, section tracking for the sky + HUD,
  * sticky nav, magnetic buttons, glass edge light and in-page anchor scrolling.
  */
-export function SiteEffects() {
+export function SiteEffects({ fixedStop, skyShape = true }: { fixedStop?: number; skyShape?: boolean } = {}) {
   const { setIntent } = useSelection();
 
   useEffect(() => {
@@ -69,13 +69,14 @@ export function SiteEffects() {
     $$(".split").forEach(splitWords);
 
     /* ---------- reveals ---------- */
-    const hero = d.querySelector(".hero")!;
+    // Inner pages have no .hero: their first section reveals as soon as it is in view.
+    const hero = d.querySelector(".hero");
     const reveal = (el: Element) => el.classList.add("in");
     const io = new IntersectionObserver(
       (es) =>
         es.forEach((e) => {
           if (!e.isIntersecting) return;
-          if (hero.contains(e.target) && !de.classList.contains("ready")) return;
+          if (hero?.contains(e.target) && !de.classList.contains("ready")) return;
           reveal(e.target);
           io.unobserve(e.target);
         }),
@@ -94,7 +95,7 @@ export function SiteEffects() {
     const ready = () => {
       if (de.classList.contains("ready")) return;
       de.classList.add("ready");
-      $$(".rv,.split", hero).forEach(reveal);
+      if (hero) $$(".rv,.split", hero).forEach(reveal);
     };
     if (reduce) ready();
     else {
@@ -186,11 +187,12 @@ export function SiteEffects() {
     }
 
     /* ---------- main loop: sky state, hud, nav, progress bar ---------- */
-    const hud = d.getElementById("hud")!;
-    const hudI = d.getElementById("hud-i")!;
-    const hudN = d.getElementById("hud-n")!;
+    // HUD, dots and section-tracking tabs exist only on the home page.
+    const hud = d.getElementById("hud");
+    const hudI = d.getElementById("hud-i");
+    const hudN = d.getElementById("hud-n");
     const dots = $$<HTMLAnchorElement>("#dots .dot");
-    const tabEls = $$<HTMLAnchorElement>("#tabbar .tab").map((el) => ({
+    const tabEls = $$<HTMLAnchorElement>("#tabbar .tab[data-stops]").map((el) => ({
       el,
       stops: (el.dataset.stops ?? "").split(",").map(Number),
     }));
@@ -210,6 +212,13 @@ export function SiteEffects() {
       vel += (clamp(dy / (vh * 0.035), -1, 1) - vel) * 0.12;
       if (Math.abs(vel) < 1e-3) vel = 0;
       NS.vel = vel;
+      if (fixedStop != null) {
+        // Inner pages hold one sky shape; on phones it is dimmed behind the text.
+        NS.progress = fixedStop;
+        NS.stop = fixedStop;
+        // skyShape=false keeps only the sky background (dots + glow), no particle shape.
+        NS.fade = !skyShape ? 0 : innerWidth < 900 ? 0.25 : 1;
+      } else {
       NS.progress = progress();
 
       const fy = y + vh * 0.42;
@@ -227,12 +236,12 @@ export function SiteEffects() {
       const off = y + vh > docH - footH * 0.6;
       if (off !== st.off) {
         st.off = off;
-        hud.classList.toggle("off", off);
+        hud?.classList.toggle("off", off);
       }
-      if (act !== lastIdx) {
+      if (act !== lastIdx && STOPS[act]) {
         lastIdx = act;
-        hudI.textContent = `${STOPS[act].num} / 06`;
-        hudN.textContent = STOPS[act].label;
+        if (hudI) hudI.textContent = `${STOPS[act].num} / 06`;
+        if (hudN) hudN.textContent = STOPS[act].label;
         dots.forEach((b, i) => {
           b.classList.toggle("on", i === act);
           if (i === act) b.setAttribute("aria-current", "true");
@@ -244,6 +253,7 @@ export function SiteEffects() {
           if (hit) el.setAttribute("aria-current", "true");
           else el.removeAttribute("aria-current");
         });
+      }
       }
       const pr = Math.round(clamp(y / Math.max(docH - vh, 1), 0, 1) * 1000) / 1000;
       if (pr !== st.pr) {
@@ -283,7 +293,7 @@ export function SiteEffects() {
     });
 
     return () => cleanups.forEach((fn) => fn());
-  }, [setIntent]);
+  }, [setIntent, fixedStop, skyShape]);
 
   return null;
 }
